@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirPulse NCR | Air & Weather Intelligence</title>
+
+<style>
+:root {
+  --bg: #071820;
+  --panel: #102832;
+  --line: rgba(207,238,230,.13);
+  --text: #effaf6;
+  --muted: #9ab5b1;
+  --mint: #69e0b5;
+  --cyan: #68c9d7;
+  --amber: #ffbf69;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 85% 0%, #17434a 0, transparent 32%), var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo {
+  height: 42px;
+  width: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--mint), var(--cyan));
+  display: grid;
+  place-items: center;
+  color: #06232a;
+  font-size: 23px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.live {
+  color: var(--mint);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  padding: 42px 0 25px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--mint);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.hero h1 span {
+  color: var(--mint);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 620px;
+  font-size: 14px;
+}
+
+.art {
+  height: 180px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #17404a, #102832);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.planet {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b6ffe5, #4cc49d 48%, #1d7c76 78%);
+  box-shadow: 0 0 65px #5de0b455;
+}
+
+.orbit {
+  position: absolute;
+  width: 220px;
+  height: 85px;
+  border: 1px solid #77d6d477;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.art span {
+  position: absolute;
+  bottom: 13px;
+  right: 17px;
+  color: #b4d4ce;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* CITY SELECTOR */
+
+.selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 18px 0 14px;
+}
+
+.selector h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.selector p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+
+.selectbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.selectbox select {
+  background: #173640;
+  color: white;
+  border: 1px solid #42616a;
+  border-radius: 10px;
+  padding: 11px 38px 11px 13px;
+  font-size: 14px;
+  min-width: 160px;
+  outline: none;
+  cursor: pointer;
+}
+
+.selectbox select:focus {
+  border-color: var(--mint);
+}
+
+/* DATA CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.card {
+  background: linear-gradient(145deg, #122e38, #0e252e);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 17px;
+}
+
+.aqi {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 160px;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.number {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 7px 0;
+}
+
+.aqi .number {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.foot {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.gauge {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.gauge:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #102832;
+}
+
+.gauge span {
+  z-index: 1;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.gauge b {
+  display: block;
+  color: white;
+  font-size: 16px;
+}
+
+/* CHART AND INSIGHTS */
+
+.two {
+  display: grid;
+  grid-template-columns: 1.3fr .9fr;
+  gap: 13px;
+  margin-top: 14px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.chart {
+  width: 100%;
+  height: 190px;
+  margin-top: 14px;
+}
+
+.chart text {
+  fill: #91aaa7;
+  font-size: 10px;
+}
+
+.gridline {
+  stroke: #31505a;
+  stroke-dasharray: 3 5;
+}
+
+.line {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line2 {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.legend {
+  float: right;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  margin: 0 4px 0 10px;
+}
+
+.legend i.blue {
+  background: var(--cyan);
+}
+
+.insight {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.emoji {
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+  background: #69e0b51b;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.insight b {
+  display: block;
+  font-size: 12px;
+}
+
+.insight span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* FORECAST */
+
+.forecast {
+  margin-top: 14px;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.forecast-item {
+  background: #17343d;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 5px;
+  text-align: center;
+}
+
+.forecast-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.forecast-item strong {
+  font-size: 17px;
+}
+
+.forecast-item .weather {
+  font-size: 20px;
+  margin: 6px 0;
+}
+
+.forecast-item em {
+  font-style: normal;
+  color: var(--mint);
+  font-size: 10px;
+}
+
+/* PROJECT PROCESS */
+
+.method {
+  margin: 25px 0 15px;
+  padding: 22px;
+  background: linear-gradient(120deg, #12333c, #102832);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+}
+
+.method h2 {
+  margin: 5px 0;
+  font-size: 19px;
+}
+
+.method p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.step {
+  border-left: 2px solid var(--mint);
+  padding: 4px 11px;
+}
+
+.step b {
+  display: block;
+  font-size: 12px;
+}
+
+.step span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.note {
+  border: 1px solid #ffbf6940;
+  background: #ffbf690d;
+  border-radius: 11px;
+  padding: 12px;
+  color: #d9c29d;
+  font-size: 11px;
+  margin: 14px 0 25px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 28px;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+footer b {
+  color: var(--mint);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .art {
+    height: 140px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:520px) {
+  .hero {
+    padding-top: 28px;
+  }
+
+  .selector {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .selectbox {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .selectbox select {
+    flex: 1;
+    max-width: 220px;
+  }
+
+  .grid {
+    gap: 9px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .aqi {
+    grid-column: span 2;
+    min-height: 145px;
+  }
+
+  .aqi .number {
+    font-size: 52px;
+  }
+
+  .gauge {
+    width: 88px;
+    height: 88px;
+  }
+
+  .number {
+    font-size: 26px;
+  }
+
+  .forecast-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .forecast {
+    padding: 14px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      AIRPULSE
+      <small>DELHI NCR INTELLIGENCE</small>
+    </div>
+  </div>
+  <div class="live">INTERACTIVE CITY DASHBOARD</div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">SDP Project · Air Quality & Weather</div>
+    <h1>Understand the air.<br><span>Protect tomorrow.</span></h1>
+    <p>
+      Explore air quality and weather conditions across Delhi NCR.
+      Choose a city to instantly view its individual environmental
+      profile and forecast.
+    </p>
+  </div>
+
+  <div class="art">
+    <div class="orbit"></div>
+    <div class="planet"></div>
+    <span>ATMOSPHERE · WEATHER · AIR QUALITY</span>
+  </div>
+</section>
+
+<!-- CITY SELECTOR -->
+
+<div class="selector">
+  <div>
+    <h2>City intelligence</h2>
+    <p>Select a location to update all dashboard readings.</p>
+  </div>
+
+  <label class="selectbox">
+    SELECT CITY
+    <select id="citySelect">
+      <option value="Delhi">Delhi</option>
+      <option value="Ghaziabad">Ghaziabad</option>
+      <option value="Noida">Noida</option>
+      <option value="Gurugram">Gurugram</option>
+    </select>
+  </label>
+</div>
+
+<!-- ENVIRONMENTAL DATA -->
+
+<section class="grid" aria-live="polite">
+
+  <article class="card aqi">
+    <div>
+      <div class="label">Air Quality Index · AQI</div>
+      <div class="number" id="aqi">286</div>
+      <div class="status" id="status">Poor air quality</div>
+      <div class="foot" id="hint">
+        Sensitive groups should reduce prolonged outdoor activity.
+      </div>
+    </div>
+
+    <div class="gauge" id="gauge">
+      <span>
+        <b id="gaugeText">POOR</b>
+        Current air
+      </span>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="label">PM2.5</div>
+    <div class="number" id="pm">146 <span class="unit">µg/m³</span></div>
+    <div class="foot">Fine particulate matter</div>
+  </article>
+
+  <article class="card">
+    <div class="label">Temperature</div>
+    <div class="number" id="temp">24.8 <span class="unit">°C</span></div>
+    <div class="foot">Near-surface air temperature</div>
+  </article>
+
+  <article class="card">
+    <div class="label">Humidity</div>
+    <div class="number" id="humidity">68 <span class="unit">%</span></div>
+    <div class="foot">Relative humidity</div>
+  </article>
+
+  <article class="card">
+    <div class="label">Wind speed</div>
+    <div class="number" id="wind">5.2 <span class="unit">km/h</span></div>
+    <div class="foot" id="windDir">North-westerly breeze</div>
+  </article>
+
+</section>
+
+<!-- CHART AND WEATHER INSIGHTS -->
+
+<section class="two">
+
+  <article class="card">
+    <span class="legend">
+      <i></i>AQI
+      <i class="blue"></i>PM2.5
+    </span>
+
+    <h3>72-hour air quality trend</h3>
+    <p class="sub">Illustrative outlook for the selected city</p>
+
+    <svg class="chart" viewBox="0 0 620 205"
+         preserveAspectRatio="none"
+         aria-label="Air quality trend chart">
+
+      <line class="gridline" x1="38" y1="25" x2="600" y2="25"/>
+      <line class="gridline" x1="38" y1="70" x2="600" y2="70"/>
+      <line class="gridline" x1="38" y1="115" x2="600" y2="115"/>
+      <line class="gridline" x1="38" y1="160" x2="600" y2="160"/>
+
+      <text x="3" y="29">400</text>
+      <text x="3" y="74">300</text>
+      <text x="3" y="119">200</text>
+      <text x="3" y="164">100</text>
+
+      <path id="aqiPath" class="line"
+        d="M40 75 L130 82 L220 95 L310 90 L400 110 L490 105 L590 120"/>
+
+      <path id="pmPath" class="line2"
+        d="M40 115 L130 120 L220 130 L310 125 L400 140 L490 138 L590 145"/>
+
+      <text x="38" y="190">NOW</text>
+      <text x="215" y="190">+24 H</text>
+      <text x="395" y="190">+48 H</text>
+      <text x="565" y="190">+72 H</text>
+
+    </svg>
+  </article>
+
+  <article class="card">
+    <h3>Weather × pollution insight</h3>
+    <p class="sub" id="intro">
+      Weather conditions can influence how quickly pollutants disperse.
+    </p>
+
+    <div class="insight">
+      <div class="emoji">🌬️</div>
+      <div>
+        <b id="windTitle">Limited dispersion</b>
+        <span id="windNote">Gentle winds may allow pollutants to accumulate.</span>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="emoji">💧</div>
+      <div>
+        <b id="humidityTitle">Moist air</b>
+        <span id="humidityNote">Humidity can affect particle growth and haze.</span>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="emoji">🌡️</div>
+      <div>
+        <b id="tempTitle">Stable conditions</b>
+        <span id="tempNote">Temperature can influence vertical mixing.</span>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- FORECAST -->
+
+<section class="card forecast">
+  <h3>72-hour forecast snapshots</h3>
+  <p class="sub">Eight time intervals · AQI and temperature estimates</p>
+  <div class="forecast-row" id="forecast"></div>
+</section>
+
+<!-- HOW THE SYSTEM WORKS -->
+
+<section class="method">
+  <div class="eyebrow">The science behind the concept</div>
+  <h2>One atmosphere. Connected variables.</h2>
+
+  <p>
+    A proposed forecasting system can combine meteorological
+    conditions with pollutant transport to produce a more meaningful
+    air-quality outlook. A full research implementation could use
+    a coupled framework such as WRF-Chem.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <b>01 · Weather inputs</b>
+      <span>Temperature, humidity and wind conditions.</span>
+    </div>
+
+    <div class="step">
+      <b>02 · Emissions</b>
+      <span>Pollutant sources and chemical processes.</span>
+    </div>
+
+    <div class="step">
+      <b>03 · Simulation</b>
+      <span>Model atmospheric physics and transport.</span>
+    </div>
+
+    <div class="step">
+      <b>04 · Forecast</b>
+      <span>Present location-wise AQI trends.</span>
+    </div>
+  </div>
+</section>
+
+<div class="note">
+  <b>Academic demo disclaimer:</b>
+  All readings and forecast values are illustrative sample data
+  for this website prototype. They are not live sensor readings,
+  official AQI observations or WRF-Chem output.
+</div>
+
+<footer>
+  <span><b>AIRPULSE NCR</b> · Air pollution + weather dashboard concept</span>
+  <span>SDP Project · Delhi NCR</span>
+</footer>
+
+</div>
+
+<script>
+
+// DATA FOR FOUR DIFFERENT CITIES
+
+const cityData = {
+
+Delhi: {
+  aqi: 286,
+  pm: 146,
+  temp: 24.8,
+  humidity: 68,
+  wind: 5.2,
+  dir: "North-westerly breeze",
+  status: "Poor air quality",
+  hint: "Sensitive groups should reduce prolonged outdoor activity.",
+  aqiTrend: [286,300,278,260,242,225,208],
+  pmTrend: [146,152,139,130,121,112,103],
+  forecast: [286,300,278,260,242,225,208],
+  temps: [25,24,23,24,26,27,26,25],
+  windNote: "Gentle north-westerly winds may limit pollutant dispersion.",
+  humidityNote: "Higher humidity may encourage particle growth and haze.",
+  tempNote: "Cooler, stable air can reduce vertical mixing."
+},
+
+Ghaziabad: {
+  aqi: 318,
+  pm: 172,
+  temp: 23.6,
+  humidity: 74,
+  wind: 3.8,
+  dir: "Light easterly breeze",
+  status: "Very poor air quality",
+  hint: "Avoid strenuous outdoor activity; use suitable protection.",
+  aqiTrend: [318,325,310,295,280,266,250],
+  pmTrend: [172,176,168,158,150,141,132],
+  forecast: [318,325,310,295,280,266,250],
+  temps: [24,23,22,23,25,26,25,24],
+  windNote: "Very light winds suggest slower dispersion of pollutants.",
+  humidityNote: "Relatively high humidity may contribute to hazy conditions.",
+  tempNote: "Cool conditions may support a stable near-surface layer."
+},
+
+Noida: {
+  aqi: 242,
+  pm: 118,
+  temp: 26.1,
+  humidity: 59,
+  wind: 7.4,
+  dir: "Westerly breeze",
+  status: "Poor air quality",
+  hint: "Limit long outdoor workouts, especially near busy roads.",
+  aqiTrend: [242,250,238,225,214,202,190],
+  pmTrend: [118,122,116,109,103,97,91],
+  forecast: [242,250,238,225,214,202,190],
+  temps: [27,26,25,26,28,29,28,27],
+  windNote: "A stronger westerly breeze may help disperse some pollutants.",
+  humidityNote: "Moderate humidity may influence particle size and visibility.",
+  tempNote: "Warmer daytime air can support stronger vertical mixing."
+},
+
+Gurugram: {
+  aqi: 196,
+  pm: 91,
+  temp: 27.4,
+  humidity: 52,
+  wind: 9.1,
+  dir: "South-westerly breeze",
+  status: "Moderate air quality",
+  hint: "Unusually sensitive people should monitor symptoms outdoors.",
+  aqiTrend: [196,205,198,186,178,166,155],
+  pmTrend: [91,96,92,86,82,77,72],
+  forecast: [196,205,198,186,178,166,155],
+  temps: [28,27,26,27,30,31,29,28],
+  windNote: "The stronger breeze may improve pollutant dispersion.",
+  humidityNote: "Lower relative humidity may reduce moisture-related haze formation.",
+  tempNote: "Warmer daytime conditions may promote atmospheric mixing."
+}
+
+};
+
+// SHORTCUT TO GET HTML ELEMENTS
+
+const $ = id => document.getElementById(id);
+
+// GENERATE CHART POINTS
+
+function chartPoints(values) {
+
+  return values.map((v,i) =>
+    `${i ? "L" : "M"}${(40+i*91.5).toFixed(1)} ${(160-v/400*135).toFixed(1)}`
+  ).join(" ");
+
+}
+
+// AQI COLOUR
+
+function colorFor(aqi) {
+
+  return aqi > 300 ? "#ff7777" :
+         aqi > 200 ? "#ffbf69" :
+         aqi > 100 ? "#e8d77a" :
+         "#69e0b5";
+
+}
+
+// MAIN FUNCTION TO CHANGE CITY DATA
+
+function renderCity(city) {
+
+  const d = cityData[city];
+  const color = colorFor(d.aqi);
+
+  // UPDATE MAIN VALUES
+
+  $("aqi").textContent = d.aqi;
+
+  $("pm").innerHTML =
+    d.pm + ' <span class="unit">µg/m³</span>';
+
+  $("temp").innerHTML =
+    d.temp + ' <span class="unit">°C</span>';
+
+  $("humidity").innerHTML =
+    d.humidity + ' <span class="unit">%</span>';
+
+  $("wind").innerHTML =
+    d.wind + ' <span class="unit">km/h</span>';
+
+  $("windDir").textContent = d.dir;
+
+  $("status").textContent = d.status;
+  $("status").style.color = color;
+  $("status").style.background = color + "20";
+
+  $("hint").textContent = d.hint;
+
+  // UPDATE AQI GAUGE
+
+  $("gauge").style.background =
+    `conic-gradient(${color} ${Math.min(d.aqi/400*100,100)}%,#28434a 0)`;
+
+  $("gaugeText").textContent =
+    d.aqi > 300 ? "VERY POOR" :
+    d.aqi > 200 ? "POOR" :
+    d.aqi > 100 ? "MODERATE" : "GOOD";
+
+  // UPDATE CHART
+
+  $("aqiPath").setAttribute("d", chartPoints(d.aqiTrend));
+
+  $("pmPath").setAttribute(
+    "d",
+    chartPoints(d.pmTrend.map(v => v*2))
+  );
+
+  // UPDATE WEATHER INSIGHTS
+
+  $("intro").textContent =
+    `${city}'s sample profile combines an AQI of ${d.aqi} with ${d.wind} km/h wind and ${d.humidity}% humidity.`;
+
+  $("windTitle").textContent =
+    d.wind < 5 ? "Slow air movement" :
+    d.wind > 8 ? "Better ventilation" :
+    "Some air movement";
+
+  $("windNote").textContent = d.windNote;
+
+  $("humidityTitle").textContent =
+    d.humidity > 70 ? "Humid conditions" :
+    d.humidity > 60 ? "Moist air" :
+    "Moderate humidity";
+
+  $("humidityNote").textContent = d.humidityNote;
+
+  $("tempTitle").textContent =
+    d.temp < 25 ? "Cooler conditions" :
+    "Warmer conditions";
+
+  $("tempNote").textContent = d.tempNote;
+
+  // UPDATE FORECAST
+
+  const times = [
+    "Now","+9 h","+18 h","+27 h",
+    "+36 h","+45 h","+54 h","+72 h"
+  ];
+
+  $("forecast").innerHTML = times.map((t,i) => `
+    <div class="forecast-item">
+      <small>${t}</small>
+      <div class="weather">
+        ${i===0 ? "🌫️" : i<3 ? "⛅" : i<6 ? "🌤️" : "☀️"}
+      </div>
+      <strong>${d.forecast[Math.min(i,6)]}</strong>
+      <small>AQI</small>
+      <em>${d.temps[i]}°C</em>
+    </div>
+  `).join("");
+
+}
+
+// WHEN USER SELECTS A NEW CITY
+
+$("citySelect").addEventListener("change", function(e) {
+  renderCity(e.target.value);
+});
+
+// DEFAULT CITY
+
+renderCity("Delhi");
+
+</script>
+</body>
+</html>
